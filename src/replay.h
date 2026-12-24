@@ -26,12 +26,13 @@ void rp_log(const char *level, const char *fmt, ...) __attribute__((format(print
 #define RP_WARN(fmt, ...)  rp_log("W", fmt, ##__VA_ARGS__)
 #define RP_ERROR(fmt, ...) rp_log("E", fmt, ##__VA_ARGS__)
 
-/* An encoded access unit from the liveview tap: Annex-B NAL bytes and a 90 kHz stamp. */
+/* An encoded access unit from the liveview tap: Annex-B NAL bytes and a 90 kHz stamp.
+ * `nal` is owned by the caller when it comes out of rp_tap_next — free after rp_buf_write. */
 typedef struct {
-    const uint8_t *nal;
-    size_t         len;
-    uint64_t       pts_90k;
-    int            is_key;   /* starts a GOP; saves begin at the previous one of these */
+    uint8_t *nal;
+    size_t   len;
+    uint64_t pts_90k;
+    int      is_key;   /* starts a GOP; saves begin at the previous one of these */
 } rp_au;
 
 /* buffer.c — a ring file on the SD card; one writer, one walker, mutexed through the lock file */

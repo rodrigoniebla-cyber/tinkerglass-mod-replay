@@ -179,7 +179,13 @@ static int daemon_main(int window_s) {
         }
         rp_au au = {0};
         int r = rp_tap_next(&au, 100);
-        if (r > 0 && au.nal && au.len) rp_buf_write(&au);
+        if (r > 0 && au.nal && au.len) {
+            rp_buf_write(&au);
+            free(au.nal);
+        } else if (r < 0 && !g_stop) {
+            /* the media data service died: back off and retry rather than tight-loop */
+            sleep(1);
+        }
     }
     close(srv);
     rp_tap_close();

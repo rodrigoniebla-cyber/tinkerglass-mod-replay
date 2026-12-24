@@ -16,6 +16,7 @@
   "maturity": "alpha",
   "capabilities": ["subscribes to DJI's liveview media data channel (H.264)", "writes a rolling buffer and saved clips to the SD card under DCIM/Replay"],
   "build": {
+    "preload": { "src": ["src/preload.c"] },
     "bins": {
       "replay": {
         "src": ["src/replay.c", "src/buffer.c", "src/mux.c", "src/liveview.c"],
