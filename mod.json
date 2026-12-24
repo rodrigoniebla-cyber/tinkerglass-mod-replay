@@ -1,0 +1,42 @@
+{
+  "schema": 3,
+  "sdk": "^1.5.0",
+  "id": "replay",
+  "name": "Replay",
+  "version": "0.1.0",
+  "summary": "Save the last 5 minutes of flight to the SD card after the fact.",
+  "description": "Keeps a rolling 5-minute buffer of the goggles' H.264 liveview on the SD card the whole time the drone is in the air. If you see something worth keeping, open Replay from the menu and tap Save: the last five minutes get muxed into an MP4 in DCIM/Replay. If you never save, nothing is written to the long-term store. Future versions will also cue the O4's full-res onboard recording.",
+  "authors": ["rodrigoniebla-cyber"],
+  "license": "AGPL-3.0-or-later",
+  "links": {
+    "source": "https://github.com/rodrigoniebla-cyber/tinkerglass-mod-replay"
+  },
+  "platforms": { "zv902": "1.0.1600" },
+  "default": false,
+  "maturity": "alpha",
+  "capabilities": ["subscribes to DJI's liveview media data channel (H.264)", "writes a rolling buffer and saved clips to the SD card under DCIM/Replay"],
+  "build": {
+    "bins": {
+      "replay": {
+        "src": ["src/replay.c", "src/buffer.c", "src/mux.c", "src/liveview.c"],
+        "libs": ["dl", "m"]
+      }
+    }
+  },
+  "menu": [
+    { "label": "Replay", "subtitle": "Save the last 5 minutes to the SD card",
+      "run": "replay", "args": ["save"], "priority": 240 }
+  ],
+  "config": {
+    "window_s": { "type": "string", "label": "Buffer length (s)", "default": "300",
+                  "help": "How many seconds back a saved clip reaches. The buffer file is roughly 7.5 MB per second at 1080p30." },
+    "autorun": { "type": "bool", "label": "Buffer while the mod loads", "default": true,
+                 "help": "Off: the buffer starts only when you open Replay from the menu." }
+  },
+  "home": {
+    "order": 30, "glyph": "cast", "idle": "Standing by", "hint": "Open Replay to save a clip",
+    "card": true, "footer": "Replay", "pills": ["cast"],
+    "logs": [{ "label": "Replay", "file": "replay.log" }]
+  },
+  "page": { "status": true }
+}

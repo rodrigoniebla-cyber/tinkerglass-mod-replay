@@ -1,0 +1,19 @@
+{
+  "$comment": "Replay mod: a rolling H.264 buffer on the SD card and the saved clips we remux out of it.",
+  "paths": {
+    "sdcard": "/mnt/media_rw/sdcard0",
+    "dcim": "/mnt/media_rw/sdcard0/DCIM",
+    "root": "/mnt/media_rw/sdcard0/DCIM/Replay",
+    "buffer": "/mnt/media_rw/sdcard0/DCIM/Replay/buffer.h264",
+    "index": "/mnt/media_rw/sdcard0/DCIM/Replay/buffer.idx"
+  },
+  "limits": {
+    "window_s_min": 30,
+    "window_s_max": 600,
+    "window_s_default": 300,
+    "$comment_bitrate": "The buffer is sized for roughly 10 Mbit/s H.264; the ring holds window_s seconds plus one GOP.",
+    "bitrate_bps_cap": 10000000,
+    "$comment_au": "Largest single access unit the buffer will keep. DJI's liveview emits IDRs well under this.",
+    "au_max": 262144
+  }
+}
